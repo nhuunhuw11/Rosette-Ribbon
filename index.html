@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rosette Ribbon by Narod</title>
+<style>
+:root{--bg:#f4effb;--card:#fff;--tx:#3b2f4f;--mut:#85789b;--bd:#e0d5f1;--ac:#8a6bd1;--soft:#ece3fa;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1a2b;--card:#2a2339;--tx:#efe9fa;--mut:#a99bc4;--bd:#40375a;--ac:#b79cf0;--soft:#372e4d;--acx:#1f1a2b}}
+:root[data-theme="dark"]{--bg:#1f1a2b;--card:#2a2339;--tx:#efe9fa;--mut:#a99bc4;--bd:#40375a;--ac:#b79cf0;--soft:#372e4d;--acx:#1f1a2b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font:600 28px Georgia,serif;margin:0 0 6px;color:var(--ac)}
+.pg{max-width:1020px;margin:0 auto;padding:18px 16px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kr svg{width:96px;height:auto;display:block}.top .kr svg{width:44px}
+.hi{color:var(--mut);margin:0 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+button,select,input[type=text]{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px;min-width:0}
+button{cursor:pointer}button.on{border-color:var(--ac);color:var(--ac);font-weight:600;background:var(--soft)}
+.go{background:var(--ac);color:var(--acx);border:0;font-weight:600;padding:10px 14px;width:100%;margin-top:10px}
+input[type=text]{width:100%;padding:9px}
+input[type=color]{width:38px;height:32px;border:1px solid var(--bd);border-radius:8px;background:none;padding:2px}
+input[type=range]{accent-color:var(--ac);width:100%}
+.ed{display:grid;gap:14px;grid-template-columns:1fr 370px;align-items:start}
+@media(max-width:780px){.ed{grid-template-columns:1fr}}
+#stage{display:flex;justify-content:center;border-radius:16px;position:sticky;top:8px}
+#stage svg{max-width:100%;height:auto;max-height:78vh}
+.cp{border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:8px}
+.hd{display:flex;justify-content:space-between;margin-bottom:6px}
+.ct{display:flex;gap:6px;align-items:center}.ct select{flex:1}
+.sl{display:grid;grid-template-columns:100px 1fr;gap:8px;align-items:center;margin-top:5px;font-size:13px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;text-align:center}
+.gc .th{background:var(--soft);border-radius:10px;margin-bottom:6px}.gc svg{width:100%;height:auto;display:block}
+.who{font-size:12px;font-weight:600;color:var(--ac);margin-bottom:5px;word-break:break-word}
+textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px}.del{margin-top:4px;font-size:12px;width:100%}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:10px}.top .go{margin:0;width:auto;flex:1}
+#msg,#hmsg{color:var(--mut);font-size:13px;margin:6px 0 0}
+</style></head><body>
+<div class="pg" id="home">
+<div class="hdr"><div><h1>Rosette Ribbon by Narod</h1>
+<p class="hi">Chào mừng bạn đến với Rosette Ribbon by Narod! Hãy tự tay thiết kế chiếc rosette ruy băng của riêng bạn nhé.</p></div><div class="kr" id="k1" aria-hidden="true"></div></div>
+<div class="card"><label for="nm"><b>Họ và tên của bạn</b></label><input type="text" id="nm" maxlength="60" placeholder="Nhập họ và tên" style="margin-top:6px">
+<button class="go" id="go">Làm rosette cho riêng mình</button><p id="hmsg">Làm xong, bạn bấm "Sao chép mã mẫu" rồi gửi mã đó cho Narod qua Zalo hoặc Messenger nhé.</p></div>
+<h2 id="galh">Mẫu đã nhập (chỉ bạn thấy, trên máy này)</h2><input type="text" id="q" placeholder="Tìm mẫu theo tên người làm (chỉ chủ trang thấy)" hidden style="margin-bottom:8px"><div class="gal" id="gal"></div>
+<div id="impc" hidden><h2>Nhập mẫu từ mã (chỉ chủ trang thấy)</h2><div class="card"><textarea id="impt" rows="4" placeholder="Dán một hoặc nhiều mã mẫu (có chữ ROSETTE1:) vào đây"></textarea><button class="go" id="imp">Thêm vào kho</button><button class="go" id="bk" style="background:var(--soft);color:var(--tx)">Sao chép tất cả mã (sao lưu)</button><p id="impm"></p></div></div>
+<div id="adm" hidden><h2>Danh sách người làm (chỉ chủ trang thấy)</h2><div class="card"><ul id="al" style="margin:0;padding-left:18px"></ul></div></div>
+</div>
+<div class="pg" id="ed" hidden>
+<div class="top"><button id="back">← Trang chủ</button><button class="go" id="save" hidden>Đăng mẫu của tôi</button><button class="go" id="cp">Sao chép mã mẫu gửi Narod</button><div class="kr" id="k2" aria-hidden="true"></div></div>
+<p id="msg"></p><div id="cbox" class="card" hidden style="margin-bottom:10px"><textarea id="code" readonly rows="4"></textarea></div>
+<div class="ed"><div id="stage"></div>
+<div class="card">
+<h2>Mẫu</h2><div class="g" id="pre"></div>
+<h2>Ruy băng 3 vòng</h2><div id="rings"></div>
+<h2>Đuôi</h2><div id="sl"></div><div class="g" style="grid-template-columns:repeat(3,1fr);margin-top:8px" id="tn"></div>
+<div id="tcomps" style="margin-top:8px"></div>
+<h2>Đầu đuôi từng chiếc</h2><div id="tails"></div>
+<h2>Cúc áo ở giữa</h2><div class="ct"><select id="ct"></select><input type="color" id="cc" title="Màu cúc"></div>
+<h2>Nền xem</h2><input type="color" id="bg" value="#e9e0f7">
+</div></div></div>
+<script>
+const CX=200,CY=185,$=id=>document.getElementById(id),f=v=>v.toFixed(1);
+const TY={ribbon:'Ruy băng',lace:'Ren'};
+const PT=['Trơn','Sao trắng','Sao đen','Chấm nhỏ trắng','Chấm nhỏ đen','Chấm to trắng','Chấm to đen','Caro trắng'];
+const TE={in:'Nhọn vào trong',out:'Nhọn ra ngoài',flat:'Cắt ngang',diagL:'Chéo bên trái',diagR:'Chéo bên phải'};
+const BT={flower:'Hoa 5 cánh tròn',heart:'Trái tim',apple:'Quả táo',circle:'Tròn',bear:'Gấu',star:'Sao',tomato:'Cà chua'};
+const RG=[['outer','Vòng ngoài',0,6,8],['mid','Vòng giữa (xếp chồng)',1,4,8],['inner','Vòng trong (xếp chồng)',1,4,8]];
+const TL=[['tmain','Đuôi chính',0],['tover','Đuôi phủ (dải nhỏ đè lên)',1],['tlace','Ren hai bên đuôi',1]];
+const ALL=['outer','mid','inner','tmain','tover','tlace'];
+const c=(col,ty='ribbon',pat=0,n=6)=>({col,ty,pat,w:1,l:1,on:1,n}),off=o=>({...o,on:0});
+const E=(m,o,l)=>({tmain:m,tover:o||m,tlace:l||m}),U=m=>[E(m),E(m),E(m)];
+const PRE=[
+{tn:2,ct:'flower',cc:'#f4b3c7',te:U('in'),outer:c('#9bb8e0','ribbon',0,8),mid:c('#ffffff','ribbon',4,6),inner:c('#f4b3c7'),tmain:c('#9bb8e0'),tover:c('#f4b3c7'),tlace:c('#ffffff','lace')},
+{tn:3,ct:'circle',cc:'#f6f6f6',te:[E('diagL'),E('diagR'),E('in')],outer:c('#a8d5f2','ribbon',0,8),mid:c('#ffffff'),inner:c('#f1b5cf'),tmain:c('#a8d5f2','ribbon',3),tover:c('#ffffff'),tlace:off(c('#ffffff','lace'))},
+{tn:2,ct:'heart',cc:'#f08cb4',te:U('flat'),outer:c('#ffffff','ribbon',4,8),mid:c('#f7c1d0'),inner:c('#ffffff'),tmain:c('#ffffff','ribbon',4),tover:c('#f7c1d0'),tlace:c('#ffffff','lace')},
+{tn:3,ct:'bear',cc:'#d2a679',te:U('out'),outer:c('#9fc3ea','ribbon',0,8),mid:c('#e9eef5','ribbon',3,5),inner:off(c('#ffffff')),tmain:c('#a9c8ee','ribbon',5),tover:c('#f4efe9'),tlace:c('#e8e2da','lace')},
+{tn:2,ct:'apple',cc:'#d9453f',te:U('diagR'),outer:c('#5a3426','ribbon',3,8),mid:c('#faf6ee'),inner:c('#5a3426'),tmain:c('#5a3426','ribbon',3),tover:c('#f5f0e6'),tlace:c('#ffffff','lace')},
+{tn:3,ct:'star',cc:'#f7d154',te:U('in'),outer:c('#fbfaf0','lace',0,8),mid:c('#f3ec9a'),inner:c('#ffffff','ribbon',2),tmain:c('#fbf8ee'),tover:c('#ffffff','ribbon',7),tlace:off(c('#ffffff','lace'))}];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;
+const num=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):d};
+function clean(r){const o=clone(PRE[0]);if(!r||typeof r!='object')return o;const lg=r.n!==undefined;
+ o.tn=[1,2,3].includes(+r.tn)?+r.tn:2;o.ct=BT[r.ct]?r.ct:'circle';o.cc=hex(r.cc,'#ffffff');o.sp=num(r.sp,0,34,20);
+ o.te=[0,1,2].map(i=>{const q=Array.isArray(r.te)&&r.te[i]||{},g=k=>TE[q[k]]?q[k]:(TE[r.te]?r.te:'in');return{tmain:g('tmain'),tover:g('tover'),tlace:g('tlace')}});
+ ALL.forEach(k=>{const q=r[k]||{},R={outer:[6,8,8]}[k]||[4,8,6];
+  o[k]={col:hex(q.col,'#ffffff'),ty:k=='tlace'||q.ty=='lace'?'lace':'ribbon',pat:k=='tlace'?0:lg?[0,3,5,1,7][num(q.pat,0,4,0)|0]:num(q.pat,0,7,0)|0,w:num(q.w,.5,1.5,q.sz||1),l:num(q.l,.5,1.5,k[0]=='t'&&r.L?r.L/210:q.sz||1),on:k=='outer'||k=='tmain'?1:(q.on?1:0),n:num(lg?R[2]:q.n,R[0],R[1],R[2])|0}});return o}
+const KEYS=['tn','ct','cc','te','sp'].concat(ALL);
+const pick=s=>{const o={};KEYS.forEach(k=>o[k]=s[k]);return o};
+let st=Object.assign({sp:20},clone(PRE[0])),bgc='#e9e0f7';
+const SL=[['sp','Độ xòe đuôi',0,34,1]];
+const opts=(o,v)=>Object.entries(o).map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('');
+const star=(cx,cy,R,r,d=1)=>Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,q=i%2?r:R;return (cx+q*Math.sin(a)).toFixed(d)+','+(cy-q*Math.cos(a)).toFixed(d)}).join(' ');
+const STATIC=`<linearGradient id="ov-satin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<pattern id="ov-lace" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1"/><circle cx="0" cy="0" r="1.2" fill="#fff" fill-opacity=".6"/></pattern>
+<pattern id="p1" width="20" height="20" patternUnits="userSpaceOnUse"><polygon points="${star(10,10,7,3)}" fill="#fff"/></pattern>
+<pattern id="p2" width="20" height="20" patternUnits="userSpaceOnUse"><polygon points="${star(10,10,7,3)}" fill="#1a1a1a"/></pattern>
+<pattern id="p3" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.5" fill="#fff" fill-opacity=".9"/></pattern>
+<pattern id="p4" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.5" fill="#1a1a1a" fill-opacity=".85"/></pattern>
+<pattern id="p5" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8.5" cy="8.5" r="3.4" fill="#fff" fill-opacity=".9"/></pattern>
+<pattern id="p6" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8.5" cy="8.5" r="3.4" fill="#1a1a1a" fill-opacity=".85"/></pattern>
+<pattern id="p7" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="#fff" fill-opacity=".38"/><rect width="5" height="10" fill="#fff" fill-opacity=".38"/></pattern>`;
+function shape(s,d,k,tr){const q=s[k],t=` transform="${tr}"`,lc=q.ty=='lace';
+ return `<path d="${d}" fill="${q.col}" fill-opacity="${lc?.55:1}" stroke="rgba(0,0,0,.22)" stroke-width=".8"${t}/>`+(q.pat?`<path d="${d}" fill="url(#p${q.pat})"${t}/>`:'')+`<path d="${d}" fill="url(#ov-${lc?'lace':'satin'})" fill-opacity="${lc?.8:1}"${t}/>`}
+function ring(s,k,r0,len,wmax,rr,o0){let o='';const n=s[k].n,w=Math.min(wmax,2*Math.PI*(r0+len*.4)/n*1.15)*s[k].w,Ln=len*s[k].l,r=Math.min(rr,w/2);
+ for(let i=0;i<n;i++){const a=o0+i*360/n+((i*37)%7-3)*1.2;
+  const d=`M${f(-w/2)} ${f(-r0)}V${f(-r0-Ln+r)}Q${f(-w/2)} ${f(-r0-Ln)} ${f(-w/2+r)} ${f(-r0-Ln)}H${f(w/2-r)}Q${f(w/2)} ${f(-r0-Ln)} ${f(w/2)} ${f(-r0-Ln+r)}V${f(-r0)}Z`;
+  o+=shape(s,d,k,`translate(${CX} ${CY}) rotate(${f(a)})`)}return o}
+function tail(s,slot,a,cf){const te=s.te[slot],tr=`translate(${CX} ${CY+8}) rotate(${a})`,w=48*s.tmain.w;
+ const P=(x0,x1,l,e)=>{const m=(x0+x1)/2,en={in:`L${f(m)} ${f(l-24)}L${f(x1)} ${f(l)}`,out:`L${f(x0)} ${f(l-24)}L${f(m)} ${f(l)}L${f(x1)} ${f(l-24)}`,flat:`L${f(x1)} ${f(l)}`,diagL:`L${f(x1)} ${f(l-26)}`,diagR:`L${f(x1)} ${f(l)}`}[e];
+  const b=e=='out'?'':`L${f(x0)} ${f(e=='diagR'?l-26:l)}`;return `M${f(x0)} 0${b}${en}L${f(x1)} 0Z`};
+ let o='';
+ if(s.tlace.on){const lw=30*s.tlace.w;[-1,1].forEach(m=>{const x=m*(w/2+lw/2-5);o+=shape(s,P(x-lw/2,x+lw/2,195*s.tlace.l*cf,te.tlace),'tlace',tr)})}
+ o+=shape(s,P(-w/2,w/2,210*s.tmain.l*cf,te.tmain),'tmain',tr);
+ if(s.tover.on){const ow=26*s.tover.w;o+=shape(s,P(-ow/2,ow/2,184*s.tover.l*cf,te.tover),'tover',tr)}return o}
+function button(s){const T=s.ct,h={heart:.05,apple:.1,tomato:.12,bear:.05}[T]||0;let b;
+ if(T=='circle')b=`<circle r="1"/>`;
+ else if(T=='flower')b=[0,1,2,3,4].map(i=>{const a=i*72*Math.PI/180;return `<circle cx="${(.55*Math.sin(a)).toFixed(2)}" cy="${(-.55*Math.cos(a)).toFixed(2)}" r=".48"/>`}).join('')+`<circle r=".5"/>`;
+ else if(T=='heart')b=`<path d="M0 .95C-1.45 .1 -1 -.95 0 -.4C1 -.95 1.45 .1 0 .95Z"/>`;
+ else if(T=='apple')b=`<path d="M0 -.5C.6 -.95 1.1 -.3 .95 .3C.8 .95 .3 1 0 .88C-.3 1 -.8 .95 -.95 .3C-1.1 -.3 -.6 -.95 0 -.5Z"/><ellipse cx=".35" cy="-.8" rx=".28" ry=".14" transform="rotate(-30 .35 -.8)"/>`;
+ else if(T=='star')b=`<polygon points="${star(0,0,1.05,.5,2)}" stroke-linejoin="round"/>`;
+ else if(T=='bear')b=`<circle cx="-.62" cy="-.62" r=".32"/><circle cx=".62" cy="-.62" r=".32"/><circle cy=".05" r=".82"/>`;
+ else b=`<ellipse cy=".12" rx=".95" ry=".85"/><polygon points="${star(0,-.72,.5,.2,2)}"/>`;
+ const g=`transform="translate(${CX} ${CY}) scale(38)"`;
+ return `<g ${g} fill="${s.cc}" stroke="rgba(0,0,0,.28)" stroke-width=".09">${b}</g><g ${g} fill="${s.cc}">${b}</g><g ${g} fill="rgba(0,0,0,.5)">${[-1,1].map(x=>[-1,1].map(y=>`<circle cx="${.2*x}" cy="${(h+.17*y).toFixed(2)}" r=".08"/>`).join('')).join('')}</g>`}
+let UID=0;
+function svgOf(s){const p='u'+(++UID)+'-';return svgRaw(s).replace(/id="([\w-]+)"/g,'id="'+p+'$1"').replace(/url\(#([\w-]+)\)/g,'url(#'+p+'$1)')}
+function svgRaw(s){let o=`<svg viewBox="0 0 400 490" xmlns="http://www.w3.org/2000/svg"><defs>${STATIC}</defs>`;
+ const A={1:[[2,0]],2:[[0,-s.sp],[1,s.sp]],3:[[0,-s.sp],[1,s.sp],[2,0]]}[s.tn];
+ A.forEach(([sl,a])=>o+=tail(s,sl,a,s.tn==3&&sl==2?.9:1));
+ o+=ring(s,'outer',22,92,78,12,0);
+ if(s.mid.on)o+=ring(s,'mid',20,68,58,4,180/s.outer.n);
+ if(s.inner.on)o+=ring(s,'inner',18,44,36,3,0);
+ return o+button(s)+'</svg>'}
+const render=()=>{$('stage').style.background=bgc;$('stage').innerHTML=svgOf(st)};
+function card(k,l,opt,lo,hi){const q=st[k],fixed=k=='tlace';let cnt='';
+ if(lo){let a='';for(let i=lo;i<=hi;i++)a+=`<option value="${i}"${q.n==i?' selected':''}>${i} cánh</option>`;cnt=`<label class="sl">Số cánh<select data-k="${k}" data-f="n">${a}</select></label>`}
+ return `<div class="cp"><div class="hd"><b>${l}</b>${opt?`<label><input type="checkbox" data-k="${k}" data-f="on"${q.on?' checked':''}> Dùng</label>`:''}</div><div class="ct"><input type="color" data-k="${k}" data-f="col" value="${q.col}">${fixed?'':`<select data-k="${k}" data-f="ty">${opts(TY,q.ty)}</select><select data-k="${k}" data-f="pat">${PT.map((n,i)=>`<option value="${i}"${q.pat==i?' selected':''}>${n}</option>`).join('')}</select>`}</div>${cnt}<label class="sl">Ngang<input type="range" data-k="${k}" data-f="w" min=".5" max="1.5" step=".05" value="${q.w}"></label><label class="sl">Dài<input type="range" data-k="${k}" data-f="l" min=".5" max="1.5" step=".05" value="${q.l}"></label></div>`}
+const SLOT={1:[[2,'Đuôi']],2:[[0,'Đuôi trái'],[1,'Đuôi phải']],3:[[0,'Đuôi trái'],[1,'Đuôi phải'],[2,'Đuôi giữa']]};
+function tailsUI(){$('tails').innerHTML=SLOT[st.tn].map(([i,l])=>`<div class="cp"><b>${l}</b>`+[['tmain','Chính'],['tover','Phủ'],['tlace','Ren']].filter(([k])=>k=='tmain'||st[k].on).map(([k,n])=>`<label class="sl">${n}<select data-sl="${i}" data-k="${k}">${opts(TE,st.te[i][k])}</select></label>`).join('')+'</div>').join('')}
+function build(){
+ $('rings').innerHTML=RG.map(r=>card(...r)).join('');
+ $('tcomps').innerHTML=TL.map(r=>card(...r)).join('');
+ $('sl').innerHTML=SL.map(([k,l,a,b,t])=>`<label class="sl">${l}<input type="range" data-s="${k}" min="${a}" max="${b}" step="${t}" value="${st[k]}"></label>`).join('');
+ $('tn').innerHTML=[1,2,3].map(n=>`<button data-n="${n}" class="${st.tn==n?'on':''}">${n} đuôi</button>`).join('');
+ tailsUI();$('ct').innerHTML=opts(BT,st.ct);$('cc').value=st.cc;$('bg').value=bgc}
+$('pre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${i+1}</button>`).join('');
+$('pre').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const k={sp:st.sp};st=Object.assign(clone(PRE[i]),k);build();render()};
+const onC=e=>{const t=e.target,k=t.dataset.k;if(!k||t.dataset.sl!=null)return;const q=t.dataset.f;st[k][q]=t.type=='checkbox'?(t.checked?1:0):(q=='pat'||q=='w'||q=='l'||q=='n')?+t.value:t.value;if(q=='on')tailsUI();render()};
+$('rings').oninput=$('rings').onchange=$('tcomps').oninput=$('tcomps').onchange=onC;
+$('tails').onchange=e=>{const t=e.target;if(t.dataset.sl==null)return;st.te[+t.dataset.sl][t.dataset.k]=t.value;render()};
+$('sl').oninput=e=>{const k=e.target.dataset.s;if(!k)return;st[k]=+e.target.value;render()};
+$('tn').onclick=e=>{const n=e.target.dataset.n;if(!n)return;st.tn=+n;build();render()};
+$('ct').onchange=e=>{st.ct=e.target.value;render()};
+$('cc').oninput=e=>{st.cc=e.target.value;render()};
+$('bg').oninput=e=>{bgc=e.target.value;render()};
+const KR=`<svg viewBox="0 0 120 124" xmlns="http://www.w3.org/2000/svg"><g stroke="#8a6bd1" stroke-width="1.3" stroke-linejoin="round"><path d="M31 72C13 52 12 27 24 14C31 8 42 12 38 23C35 31 40 45 55 60Z" fill="#26202f"/><path d="M89 72C107 54 109 32 99 21C93 14 83 17 86 26C88 34 82 47 65 60Z" fill="#26202f"/></g><path d="M29 60C21 46 20 31 26 22C31 29 35 43 46 55Z" fill="#f4a3c6"/><path d="M91 62C99 50 101 38 96 30C92 35 88 45 76 56Z" fill="#f4a3c6"/><ellipse cx="60" cy="82" rx="43" ry="36" fill="#26202f" stroke="#8a6bd1" stroke-width="1.3"/><ellipse cx="60" cy="88" rx="34" ry="26" fill="#f4a3c6"/><ellipse cx="60" cy="87" rx="32.5" ry="24.5" fill="#fff"/><circle cx="60" cy="52" r="9.5" fill="#f08cb4"/><rect x="54" y="58" width="12" height="7" rx="2.5" fill="#f08cb4"/><circle cx="56" cy="52" r="2.4" fill="#26202f"/><circle cx="64" cy="52" r="2.4" fill="#26202f"/><path d="M60 56L58.6 59H61.4Z" fill="#26202f"/><circle cx="48" cy="84" r="3.2" fill="#26202f"/><circle cx="72" cy="84" r="3.2" fill="#26202f"/><ellipse cx="60" cy="89.5" rx="3" ry="2" fill="#f08cb4"/><path d="M54 95Q57 99 60 95Q63 99 66 95" fill="none" stroke="#26202f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="40" cy="93" rx="5.5" ry="3.2" fill="#f7a8cb" opacity=".8"/><ellipse cx="80" cy="93" rx="5.5" ry="3.2" fill="#f7a8cb" opacity=".8"/><path d="M42 113Q60 121 78 113L82 119Q60 127 38 119Z" fill="#26202f"/></svg>`;
+$('k1').innerHTML=KR;$('k2').innerHTML=KR;
+/* ---- trang chủ, tài khoản, kho mẫu ---- */
+let db=null,uid=null,myDoc=null,GAL=[];
+const nameOk=()=>{const n=$('nm').value.trim();if(!n){$('hmsg').textContent='Bạn nhập họ và tên trước nhé.';$('nm').focus();return null}return n};
+async function saveName(n){}
+function enter(s){st=Object.assign({sp:20},clone(s));$('home').hidden=true;$('ed').hidden=false;$('save').hidden=true;$('cbox').hidden=true;$('save').textContent=myDoc?'Cập nhật mẫu của tôi':'Đăng mẫu của tôi';$('msg').textContent='';build();render();scrollTo(0,0)}
+$('go').onclick=async()=>{const n=nameOk();if(!n)return;await saveName(n);enter(myDoc||PRE[0])};
+$('back').onclick=()=>{$('ed').hidden=true;$('home').hidden=false;$('go').textContent=myDoc?'Sửa rosette của bạn':'Làm rosette cho riêng mình'};
+$('gal').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.del!=null){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bấm lần nữa để xóa';return}try{const id=GID[+b.dataset.del];await db.doc('designs/'+id).delete();await db.doc('names/'+id).delete()}catch(x){}return}const n=nameOk();if(!n)return;await saveName(n);enter(GAL[+b.dataset.i])};
+$('save').onclick=async()=>{const m=$('msg');if(!db||!uid){m.textContent='Bạn cần mở trang bằng tài khoản được cấp quyền đóng góp để đăng mẫu.';return}
+ try{await db.doc('designs/'+uid).set({d:JSON.stringify(pick(st)),t:Date.now()});myDoc=clone(st);$('save').textContent='Cập nhật mẫu của tôi';m.textContent='Đã lưu! Mẫu của bạn đã hiện ở trang chủ (ẩn danh). Bạn có thể sửa lại bất cứ lúc nào.'}
+ catch(e){m.textContent='Chưa lưu được, bạn thử lại sau nhé.'}};
+let NAMES={},ADMIN=false,LASTSNAP=null,GID=[],OWNER=false;const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])),fold=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+function gallery(snap){if(snap)LASTSNAP=snap;if(!LASTSNAP)return;GAL=[];GID=[];const h=[],q=fold($('q').value.trim());LASTSNAP.docs.forEach(d=>{try{const s=clean(JSON.parse(d.data().d)),nm=ADMIN?(NAMES[d.id]||'(chưa có tên)'):'';if(q&&!fold(nm).includes(q))return;h.push(`<div class="gc"><div class="th">${svgOf(s)}</div>${ADMIN?`<div class="who">${esc(nm)}</div>`:''}<button data-i="${GAL.length}">Mượn mẫu này</button>${OWNER?`<button class="del" data-del="${GAL.length}">Xóa mẫu</button>`:''}</div>`);GAL.push(s);GID.push(d.id)}catch(e){}});
+ $('gal').innerHTML=h.join('')||'<p class="hi">'+(LASTSNAP&&LASTSNAP.docs.length?'Không tìm thấy mẫu nào.':'Chưa có mẫu nào, hãy là người đầu tiên!')+'</p>'}
+async function init(){if(!window.claude||!claude.use)return;
+ try{const u=await claude.use('user');uid=u?await u.id():null;db=await claude.use('db');if(!db||!uid){db=null;return}$('save').hidden=false;
+  const p=await db.doc('data/users/'+uid+'/profile').get();if(p.exists&&p.data().name)$('nm').value=String(p.data().name).slice(0,60);
+  const m=await db.doc('designs/'+uid).get();if(m.exists){myDoc=clean(JSON.parse(m.data().d));$('go').textContent='Sửa rosette của bạn'}
+  db.collection('designs').onSnapshot(gallery,()=>{});
+  OWNER=await u.isOwner();if(OWNER)$('impc').hidden=false;if(await u.canEdit())db.collection('names').onSnapshot(s=>{$('adm').hidden=false;$('q').hidden=false;ADMIN=true;NAMES={};$('al').textContent='';s.docs.forEach(d=>{NAMES[d.id]=String(d.data().name||'');const li=document.createElement('li');li.textContent=NAMES[d.id];$('al').appendChild(li)});gallery()},()=>{})}catch(e){}}
+$('q').oninput=()=>gallery();
+$('cp').onclick=async()=>{const n=$('nm').value.trim();if(!n){$('msg').textContent='Bạn quay lại trang chủ nhập họ và tên trước nhé.';return}
+ const t='Rosette của '+n+'\nROSETTE1:'+btoa(unescape(encodeURIComponent(JSON.stringify({n,d:pick(st)}))))+'~';
+ $('code').value=t;$('cbox').hidden=false;
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='Đã sao chép! Hãy dán và gửi cho Narod qua Zalo hoặc Messenger.'}catch(e){$('code').select();$('msg').textContent='Chưa tự sao chép được. Bạn bấm vào khung bên dưới, chọn hết, sao chép rồi gửi cho Narod qua Zalo hoặc Messenger.'}};
+$('code').onclick=e=>e.target.select();
+$('imp').onclick=async()=>{const m=$('impm'),cs=[...$('impt').value.replace(/\s+/g,'').matchAll(/ROSETTE1:([A-Za-z0-9+\/=]+)~/g)].map(x=>x[1]);
+ if(!db){m.textContent='Chưa kết nối được kho mẫu.';return}
+ if(!cs.length){m.textContent='Không thấy mã mẫu nào. Dán cả dòng bắt đầu bằng ROSETTE1: và kết thúc bằng dấu ~';return}
+ let ok=0,bad=0;
+ for(const c of cs){try{const o=JSON.parse(decodeURIComponent(escape(atob(c)))),name=String(o.n||'').trim().slice(0,60);if(!name)throw 0;
+  const id='imp-'+(fold(name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x'),d=clean(o.d);
+  await db.doc('designs/'+id).set({d:JSON.stringify(pick(d)),t:Date.now()});await db.doc('names/'+id).set({name,t:Date.now()});ok++}catch(e){bad++}}
+ m.textContent='Đã thêm '+ok+' mẫu'+(bad?', '+bad+' mã bị lỗi':'')+'. Cùng tên thì mẫu mới ghi đè mẫu cũ.';if(ok)$('impt').value=''};
+const LK='narod-rosette-v1';let L={};try{L=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
+const saveL=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}};
+function refreshLocal(){ADMIN=OWNER=location.hash=='#admin';$('galh').hidden=$('gal').hidden=$('q').hidden=$('impc').hidden=$('adm').hidden=!ADMIN;
+ NAMES={};$('al').textContent='';Object.entries(L).forEach(([id,v])=>{NAMES[id]=v.name||'';const li=document.createElement('li');li.textContent=NAMES[id];$('al').appendChild(li)});
+ if(ADMIN)gallery({docs:Object.entries(L).filter(([id,v])=>v.d).map(([id,v])=>({id,data:()=>({d:v.d})}))})}
+db={doc:p=>{const [col,id]=p.split('/');return{set:async v=>{if(col=='designs')L[id]=Object.assign(L[id]||{},{d:v.d,t:v.t});else if(col=='names')L[id]=Object.assign(L[id]||{},{name:v.name});else return;saveL();refreshLocal()},delete:async()=>{if(col=='designs'){delete L[id];saveL();refreshLocal()}}}}};
+uid='local';
+$('bk').onclick=async()=>{const t=Object.values(L).filter(v=>v.d&&v.name).map(v=>'Rosette của '+v.name+'\nROSETTE1:'+btoa(unescape(encodeURIComponent(JSON.stringify({n:v.name,d:JSON.parse(v.d)}))))+'~').join('\n\n');
+ try{await navigator.clipboard.writeText(t);$('impm').textContent='Đã sao chép '+Object.keys(L).length+' mẫu. Dán vào ghi chú để lưu lại.'}catch(e){$('impt').value=t;$('impm').textContent='Mã đã hiện trong khung trên, bạn sao chép để lưu lại.'}};
+addEventListener('hashchange',refreshLocal);refreshLocal();
+</script></body></html>
